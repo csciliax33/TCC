@@ -40,6 +40,18 @@ if (isset($_SESSION["usuario"])) {
         <?php endif; ?>
 
         <form action="conexao/validar_login.php" method="POST">
+            <label>Entrar como:</label>
+            <div class="opcoes-login">
+                <label class="opcao-login">
+                    <input type="radio" name="tipo_acesso" value="administrador" checked>
+                    <span>Administrador</span>
+                </label>
+                <label class="opcao-login">
+                    <input type="radio" name="tipo_acesso" value="cliente" id="acesso-cliente">
+                    <span>Cliente</span>
+                </label>
+            </div>
+
             <label>Usuário ou E-mail:</label>
             <input type="text" name="usuario" placeholder="admin ou recepcao@clinflow.com.br" required>
             
@@ -52,5 +64,12 @@ if (isset($_SESSION["usuario"])) {
             Acesso padrão: <strong>admin</strong> | Senha: <strong>0307</strong>
         </p>
     </div>
+    <script>
+        document.getElementById("acesso-cliente").addEventListener("change", function () {
+            if (this.checked) {
+                window.location.href = "../cliente/login.php";
+            }
+        });
+    </script>
 </body>
 </html>

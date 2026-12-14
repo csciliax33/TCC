@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS usuario (
     nome VARCHAR(120) NOT NULL,
     email VARCHAR(120) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
-    perfil ENUM('recepcao', 'profissional', 'gestor') DEFAULT 'recepcao',
+    perfil ENUM('recepcao', 'profissional', 'gestor', 'cliente') DEFAULT 'recepcao',
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -27,6 +27,16 @@ CREATE TABLE IF NOT EXISTS paciente (
     prioridade_legal ENUM('normal', 'idoso', 'gestante', 'pcd', 'lactante') DEFAULT 'normal',
     historico_medico TEXT NOT NULL,
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS cliente_paciente (
+    cliente_id INT NOT NULL PRIMARY KEY,
+    paciente_id INT NOT NULL UNIQUE,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_cliente_paciente_usuario
+        FOREIGN KEY (cliente_id) REFERENCES usuario(id) ON DELETE CASCADE,
+    CONSTRAINT fk_cliente_paciente_paciente
+        FOREIGN KEY (paciente_id) REFERENCES paciente(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS profissional (
